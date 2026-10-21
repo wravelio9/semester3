@@ -1,0 +1,33 @@
+[] Alter Table -> modif struktur table
+- Nambahin colomn
+	ALTER TABLE {nama-table}
+	ADD {colomn-name} {datatype}
+
+- Ganti datatype colomn
+	ALTER TABLE {nama-table}
+	MODIFY {colomn-name} {datatype}
+
+- nambahin constraint
+	ALTER TABLE {nama-table}
+	ADD CONSTRAINT {nama-constraint} {check-constraint}
+
+	ALTER TABLE MsCustomer
+	ADD CONSTRAINT cek-customer-point CHECK(CustomerPoint >= 0)
+
+- Delete colomn
+	ALTER TABLE {nama-table}
+	DROP COLUMN {nama-column}
+
+
+=======
+
+[] Update Table -> update data yang ada didalam table
+UPDATE msproduct
+SET ProductPrice = ProductPrice + 1
+WHERE ProductID = 'PR001'
+
+=======
+
+[] Delete Table -> delete data yang add didalam table
+DELETE FROM msproduct
+WHERE ProductID = 'PR001'
