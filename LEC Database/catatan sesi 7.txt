@@ -1,0 +1,19 @@
+StudentID	| Course	| Grade	| CourseLecturer
+S001		| Database	| A	| Mr. Said
+S001		| Algorithm	| B	| Mrs. Rina
+S001		| Calculus	| A-	| Mr. Dono
+S002		| Database	| B+	| Mr. Said
+S002		| Network	| A	| Mrs. Siti
+S003		| Algorithm	| B	| Mrs. Rina
+
+
+1. Tentukan PK -> StudentID, Course
+2. Tentukan Non-PK -> Grade, CourseLecturer
+3. Bangun Functional Dependencies
+	FD1: {StudentID, Course} -> Grade
+	FD2: Course -> CourseLecturer
+4. Pecah menjadi:
+
+
+===
+
