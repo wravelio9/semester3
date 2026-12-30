@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>RLC front end for an LED circuit on a 20 Hz generator</title>
+<style>
+@page{size:A4;margin:13mm 15mm}
+body{font:9.4pt/1.27 "Times New Roman",serif;color:#111;margin:0}
+h1{font-size:13pt;text-align:center;margin:0 0 2pt;line-height:1.15}
+.by{text-align:center;margin:0 0 5pt}
+h2{font-size:10.6pt;margin:6pt 0 2pt}
+p{margin:0 0 4pt;text-align:justify}
+.eq{text-align:center;margin:2pt 0 4pt;font-size:10pt}
+table{border-collapse:collapse;width:100%;font-size:8.6pt;margin:2pt 0 5pt;break-inside:avoid}
+th,td{padding:1.4pt 4pt;text-align:right;border-bottom:.5pt solid #ccc}
+th{border-top:1pt solid #111;border-bottom:.7pt solid #111}tr:last-child td{border-bottom:1pt solid #111}
+th:first-child,td:first-child{text-align:left}
+.cap{font-size:8.6pt;margin:3pt 0 2pt;text-align:left}
+figure{margin:3pt 0;break-inside:avoid}figure img,figure svg{display:block;width:100%}
+svg text{font:11px Arial}
+i.v{font-style:italic}sub{line-height:0}
+ol{margin:0;padding-left:14pt;font-size:8.8pt}
+</style></head><body>
+<h1>An RLC Front End for Driving Three LEDs from a 5 V, 20 Hz Micro-Hydro Generator</h1>
+<p class="by">[Student name] &middot; [Student ID] &middot; SCIE6063001 Computational Physics, BINUS University</p>
+
+<p><b>Abstract.</b> Three parallel green LEDs (2 V, at most 20 mA each) must run from a 5 V, 20 Hz generator using only the listed resistors, capacitors and inductors. A linear RLC network cannot turn a zero-mean AC voltage into a DC voltage, so the LEDs themselves have to do the rectifying. The proposed network is a series 36 &Omega; resistor and 2 mH inductor with a 22 &mu;F shunt capacitor, and 220 &Omega; in series with each LED. It was selected from 2184 combinations by time-domain simulation. The peak LED current is 15.4 mA with three LEDs working and 19.7 mA if only one is left. The LEDs conduct for 40% of each cycle, so they light in 20 Hz pulses. Steady light would need rectifier diodes, which the table does not contain.</p>
+
+<h2>1. Introduction</h2>
+<p>The generator output alternates, while an LED conducts in one direction only and is destroyed above its current limit. The task asks for a "basic RLC rectifier" between the generator and points <i>a</i> and <i>b</i>. The objectives are (i) to find out what an RLC network can and cannot do as a rectifier, (ii) to choose component values that light the LEDs without exceeding 20 mA, and (iii) to check the design numerically, including its behaviour at switch-on and after an LED fails.</p>
+
+<h2>2. Methods</h2>
+<p><b>Assumptions.</b> The 5 V rating is read as an rms value, the usual convention for AC sources, so <i>V</i><sub>p</sub> = 5&radic;2 = 7.07 V. This is the more dangerous reading for the LEDs; 5 V peak is also tested. The generator and every component have <i>r</i> = 0.1 &Omega;. An LED is an ideal 2 V drop that blocks reverse current.</p>
+<figure>
+<svg viewBox="0 0 680 150" fill="none" stroke="#111" stroke-width="1.3">
+<g id="wires"><path d="M60 58V25H120M176 25H222M290 25H350V60M350 68V125M350 25H440M60 92V125H640V25M440 25V95"/></g>
+<path d="M440 25H470M526 25H580M604 25H640M440 60H470M526 60H580M604 60H640M440 95H470M526 95H580M604 95H640" />
+<circle cx="60" cy="75" r="17"/><path d="M50 75q5-10 10 0t10 0"/>
+<rect x="120" y="18" width="56" height="14"/><path d="M222 25q8.5-16 17 0q8.5-16 17 0q8.5-16 17 0q8.5-16 17 0"/>
+<path d="M336 60H364M336 68H364" stroke-width="2"/>
+<g><rect x="470" y="18" width="56" height="14"/><rect x="470" y="53" width="56" height="14"/><rect x="470" y="88" width="56" height="14"/></g>
+<g fill="#fff"><path d="M580 16V34L604 25Z"/><path d="M580 51V69L604 60Z"/><path d="M580 86V104L604 95Z"/></g>
+<path d="M604 16V34M604 51V69M604 86V104" stroke-width="2"/>
+<path d="M592 14l6-9M600 15l6-9"/>
+<g fill="#111" stroke="none"><circle cx="400" cy="25" r="3"/><circle cx="400" cy="125" r="3"/><circle cx="350" cy="25" r="2.4"/><circle cx="350" cy="125" r="2.4"/>
+<text x="396" y="16">a</text><text x="396" y="142">b</text><text x="84" y="72">5 V rms</text><text x="84" y="86">20 Hz</text>
+<text x="122" y="48">Rs = 36 &Omega;</text><text x="230" y="48">L = 2 mH</text><text x="290" y="98">C = 22 &mu;F</text>
+<text x="446" y="13">R1 = R2 = R3 = 220 &Omega;</text><text x="612" y="13">LED &times;3</text></g>
+</svg>
+<p class="cap"><b>Figure 1.</b> Proposed circuit. The 0.1 &Omega; internal resistances are included in the model but not drawn.</p></figure>
+<p><b>Topology.</b> A series <i>R</i><sub>s</sub>&ndash;<i>L</i> with shunt <i>C</i> is used because it passes 20 Hz and attenuates faster disturbances, and because it leaves a DC path through the source. A capacitor in series would block the one-way LED current once it had charged. With <i>i<sub>k</sub></i> the current of LED <i>k</i>, Kirchhoff's rules give</p>
+<p class="eq"><i>L</i> d<i>i</i>/d<i>t</i> = <i>V</i><sub>p</sub> sin &omega;<i>t</i> &minus; (<i>R</i><sub>s</sub>+3<i>r</i>) <i>i</i> &minus; <i>v<sub>ab</sub></i>, &emsp; <i>C</i> d<i>v<sub>C</sub></i>/d<i>t</i> = <i>i</i> &minus; &Sigma;<i>i<sub>k</sub></i>, &emsp; <i>i<sub>k</sub></i> = max[0, (<i>v<sub>ab</sub></i> &minus; 2 V)/(<i>R</i><sub>LED</sub>+<i>r</i>)] &emsp;(1)</p>
+<p><b>Limit of an RLC rectifier.</b> Average the loop equation over one steady-state period. The source and the inductor voltage average to zero, and so does the capacitor current, which leaves</p>
+<p class="eq">&langle;<i>v<sub>ab</sub></i>&rangle; = &minus;(<i>R</i><sub>s</sub>+3<i>r</i>) &Sigma;&langle;<i>i<sub>k</sub></i>&rangle; &le; 0 &emsp;(2)</p>
+<p>No choice of <i>R</i>, <i>L</i> and <i>C</i> in this circuit gives a positive average output. The network can only shape the waveform and limit the current; the LEDs act as half-wave rectifiers.</p>
+<p><b>Numerical method.</b> Equation (1) is linear while the LEDs are off and linear while they are on. It was solved in Python (NumPy) with the trapezoidal rule at &Delta;<i>t</i> = 25 &mu;s. Each step is solved with the LEDs off and repeated with them on if <i>v<sub>ab</sub></i> exceeds 2 V. An implicit rule was chosen because the smallest <i>L</i> and <i>C</i> make the system stiff, and explicit methods would need steps far below 1 &mu;s. (In (1), <i>R</i><sub>s</sub>+3<i>r</i> covers the resistor, inductor and generator; the capacitor's <i>r</i> is included in the code.)</p>
+<p><b>Selection.</b> The sweep covered every single <i>R</i><sub>s</sub>, <i>L</i> and <i>C</i>, with <i>R</i><sub>LED</sub> made of one or two resistors and at least 100 &Omega; so that a 0.1 V difference between LEDs changes a current by no more than 1 mA. A design was accepted if (a) the current stays below 20 mA even when only one LED still works, for switch-on at zero and at the crest of the voltage, and (b) the damping ratio &zeta; = &frac12;(<i>R</i><sub>s</sub>+3<i>r</i>)&radic;(<i>C</i>/<i>L</i>) is at least 1, so the filter does not ring. Among designs keeping at least 80% of the best mean LED current, the one with the lowest gain at 10 kHz was taken. The 80% and 10 kHz values are design choices, not requirements of the task.</p>
+
+<h2>3. Results and Discussion</h2>
+<p>Of 2184 combinations, 1160 were accepted. The selected values are <b><i>R</i><sub>s</sub> = 36 &Omega;, <i>L</i> = 2 mH, <i>C</i> = 22 &mu;F, <i>R</i><sub>1</sub> = <i>R</i><sub>2</sub> = <i>R</i><sub>3</sub> = 220 &Omega;</b>, with &zeta; = 1.91. The unloaded gain is 0.996 at 20 Hz, 0.197 at 1 kHz and 0.006 at 10 kHz.</p>
+<figure><img src="fig_waveforms.svg" alt="Simulated waveforms"><p class="cap"><b>Figure 2.</b> Simulated steady state over two periods. (a) Output voltage; the LEDs conduct in the shaded parts. (b) Current in one LED. (c) The same output compared with a circuit that has an added four-diode bridge.</p></figure>
+<p class="cap"><b>Table 1.</b> Simulated results per LED. Peak current includes the switch-on transient.</p>
+<table><tr><th>Case</th><th>Peak (mA)</th><th>Mean (mA)</th><th>Conducting (%)</th><th>Mean <i>v<sub>ab</sub></i> (V)</th><th>Within 20 mA?</th></tr>
+<tr><td>Proposed, 3 LEDs</td><td>15.37</td><td>4.06</td><td>40.4</td><td>&minus;0.442</td><td>yes</td></tr>
+<tr><td>Proposed, 1 LED left</td><td>19.69</td><td>5.20</td><td>40.7</td><td>&minus;0.189</td><td>yes</td></tr>
+<tr><td>Proposed, 5 V read as peak value</td><td>9.09</td><td>2.18</td><td>36.4</td><td>&minus;0.237</td><td>yes</td></tr>
+<tr><td>220 &Omega; per LED, almost no filter (0.1 &Omega;, 2 &mu;H, 1 &mu;F)</td><td>22.95</td><td>6.07</td><td>40.9</td><td>&minus;0.005</td><td><b>no</b></td></tr>
+<tr><td>Near resonance (400 mH, 7 &times; 22 &mu;F, no <i>R</i><sub>s</sub>)</td><td>94.77</td><td>29.03</td><td>48.0</td><td>&minus;0.017</td><td><b>no</b></td></tr>
+<tr><td>Added diode bridge, 45 &times; 22 &mu;F (not in the table)</td><td>7.39</td><td>6.76</td><td>100</td><td>+3.488</td><td>yes</td></tr></table>
+<p><b>Operation.</b> The output exceeds 2 V for about 20 ms of each 50 ms period (Fig. 2a), and each LED then carries a one-way pulse (Fig. 2b). The LED current is therefore rectified, although <i>v<sub>ab</sub></i> is not: its average is &minus;0.442 V, the value that (2) predicts from the simulated currents. <i>R</i><sub>s</sub> is needed, since 220 &Omega; alone lets the current reach 22.95 mA. The price is a dimmer output: the brightest accepted design (<i>R</i><sub>s</sub> = 3 &Omega;, 2 &mu;H, 22 &mu;F, 256 &Omega; per LED) averages 5.04 mA instead of 4.06 mA, but its gain at 10 kHz is 0.21 instead of 0.006.</p>
+<p><b>Why not resonance?</b> Tuning <i>L</i> and <i>C</i> close to 20 Hz raises the voltage, but the current reaches 95 mA and the conducting time rises only from 40% to 48%. Equation (2) explains why it cannot produce DC.</p>
+<p><b>Error analysis.</b> At 20 Hz the filter is nearly transparent, so the circuit can be approximated by <i>R</i><sub>tot</sub> = <i>R</i><sub>LED</sub>+<i>r</i>+3(<i>R</i><sub>s</sub>+3<i>r</i>) = 329 &Omega;. This gives a peak of (7.07&minus;2)/329 = 15.41 mA and a mean of 4.08 mA, within 0.3% and 0.5% of the simulation. The simulated current differs from an independent adaptive solution (SciPy Radau) by at most 0.2 &mu;A, and halving &Delta;<i>t</i> reduces the step error further. Numerical error is thus negligible beside the modelling assumptions.</p>
+<p><b>Limitations.</b> The light flickers visibly at 20 Hz. With one LED left the margin is only 1.6%, less than a typical 5% resistor tolerance, so a failed LED should be replaced promptly. In the negative half-cycle the LEDs see 7.04 V in reverse; many LEDs are rated for about 5 V, which the given data do not cover and which should be checked on the data sheet. The last row of Table 1 shows the remedy for all but the margin: four silicon diodes (0.7 V each) before the same filter, with 45 capacitors of 22 &mu;F in parallel, keep <i>v<sub>ab</sub></i> between 3.35 V and 3.63 V and the LEDs always on.</p>
+<p><b>Conclusion.</b> With the listed parts, the 36 &Omega;, 2 mH, 22 &mu;F network with 220 &Omega; per LED lights all three LEDs safely, as pulses. A steady DC output at <i>a</i>&ndash;<i>b</i> is not possible without adding diodes.</p>
+
+<p><b>AI use.</b> Generative AI (Claude) was used for the code, the figures and the draft text; see the AI Use Declaration Form.</p>
+
+<h2>References</h2>
+<ol><li>D. Halliday, R. Resnick, J. Walker, <i>Fundamentals of Physics, Extended</i>, 11th ed., Wiley, 2018, ch. 27, 30, 31.</li>
+<li>P. Virtanen et al., "SciPy 1.0: fundamental algorithms for scientific computing in Python," <i>Nature Methods</i> 17, 261&ndash;272, 2020.</li></ol>
+</body></html>

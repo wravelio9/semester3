@@ -1,0 +1,30 @@
+sweep: 2184 designs, 1160 feasible, best mean 5.04 mA, shortlist 34 (>= 80% of best)
+brightest option: (3, 2e-06, 2.2e-05, (36, 220), 256.2)  gain(10 kHz)=0.2116  mean=5.04
+  Rs=36 L=0.002 C=2.2e-05 Rled=220  gain(10 kHz)=0.0056  fc=213 Hz  mean=4.06  peak(1 LED)=19.69  zeta=1.91
+  Rs=24 L=0.002 C=2.2e-05 Rled=100+130  gain(10 kHz)=0.0057  fc=348 Hz  mean=4.42  peak(1 LED)=19.89  zeta=1.28
+  Rs=24 L=0.002 C=2.2e-05 Rled=24+220  gain(10 kHz)=0.0057  fc=348 Hz  mean=4.22  peak(1 LED)=18.85  zeta=1.28
+  Rs=24 L=0.002 C=2.2e-05 Rled=36+220  gain(10 kHz)=0.0057  fc=348 Hz  mean=4.07  peak(1 LED)=18.05  zeta=1.28
+  Rs=36 L=5.1e-06 C=2.2e-05 Rled=220  gain(10 kHz)=0.0201  fc=199 Hz  mean=4.05  peak(1 LED)=19.68  zeta=37.80
+  Rs=36 L=2e-06 C=2.2e-05 Rled=220  gain(10 kHz)=0.0201  fc=199 Hz  mean=4.05  peak(1 LED)=19.68  zeta=60.36
+chosen, 3 LEDs                    peak=15.371  mean=4.056  duty=40.350  vmean=-0.442  vmax=5.383  vmin=-7.040
+chosen, 2 LEDs                    peak=17.265  mean=4.558  duty=40.500  vmean=-0.331  vmax=5.800  vmin=-7.040
+chosen, 1 LED                     peak=19.689  mean=5.200  duty=40.650  vmean=-0.189  vmax=6.334  vmin=-7.040
+chosen, 1 LED, crest switch-on    peak=19.689  mean=5.200  duty=40.650  vmean=-0.189  vmax=6.334  vmin=-7.040
+chosen, 5 V read as peak          peak=9.089  mean=2.176  duty=36.350  vmean=-0.237  vmax=4.000  vmin=-4.978
+DC check: mean v_ab = -0.4418 V, -(Rs+2r)*3*mean i = -0.4418 V
+quasi-static (peak, mean, duty) 3 LEDs: 15.414 4.077 40.87
+source: apparent rms current 24.49 mA
+unloaded filter gain at 20 Hz: 0.9957
+unloaded filter gain at 1000 Hz: 0.1967
+unloaded filter gain at 10000 Hz: 0.0056
+no filter (Rs=0.1, L=2uH, C=1uF)  peak=22.946  mean=6.070  duty=40.850  vmean=-0.005  vmax=7.050  vmin=-7.071
+unfiltered branch 1 LED           peak=23.019  mean=6.089  duty=40.850  vmean=-0.001  vmax=7.066  vmin=-7.071
+near resonance 400 mH, 7x22 uF    peak=94.771  mean=29.032  duty=47.950  vmean=-0.017  vmax=22.859  vmin=-23.837
+max |trapezoid - Radau| = 0.1836 uA
+  dt=50.00 us  max error 0.7828 uA
+  dt=25.00 us  max error 0.0349 uA
+  dt=12.50 us  max error 0.0098 uA
+  dt=6.25 us  max error 0.0027 uA
+bridge outlook, 45x C             peak=7.385  mean=6.762  duty=100.000  vmean=3.488  vmax=3.625  vmin=3.352
+bridge ripple 0.273 V, min LED current 6.14 mA
+all self-checks passed
